@@ -11,21 +11,25 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-white hover:bg-accent-strong focus-visible:outline-accent",
+    "bg-accent-strong text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-accent-hover",
   secondary:
-    "border border-border-strong bg-bg-elev text-fg-muted hover:border-accent/40 hover:text-fg",
-  ghost: "text-fg-muted hover:text-accent",
+    "border border-border-strong bg-bg-card/80 text-fg hover:border-accent/50 hover:bg-bg-elev",
+  ghost: "text-fg-muted hover:text-fg hover:bg-bg-elev/70",
 };
+
+export function buttonVariants(variant: Variant = "primary", className?: string) {
+  return cn(
+    "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98]",
+    variants[variant],
+    className,
+  );
+}
 
 export const Button = React.forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   Props
 >(function Button({ variant = "primary", className, href, ...rest }, ref) {
-  const classes = cn(
-    "inline-flex h-11 items-center justify-center gap-2 rounded-sm px-5 font-mono text-xs font-medium uppercase tracking-[0.14em] transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:scale-[0.98]",
-    variants[variant],
-    className,
-  );
+  const classes = buttonVariants(variant, className);
 
   if (href) {
     return (

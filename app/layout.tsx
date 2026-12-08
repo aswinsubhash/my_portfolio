@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Syne, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/motion-provider";
 import { LangProvider } from "@/lib/i18n";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -11,11 +12,11 @@ import { CardGlowTracker } from "@/components/card-glow-tracker";
 import { personal, skills } from "@/lib/content";
 import { Analytics } from "@vercel/analytics/next";
 
-const syne = Syne({
-  variable: "--font-syne",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const dmSans = DM_Sans({
@@ -29,6 +30,15 @@ const ibmMono = IBM_Plex_Mono({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
+  preload: false,
+});
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 
@@ -79,7 +89,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060a0f",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -117,13 +130,13 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${syne.variable} ${dmSans.variable} ${ibmMono.variable} antialiased`}
+      className={`${bricolage.variable} ${dmSans.variable} ${ibmMono.variable} ${ibmArabic.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="relative min-h-screen bg-bg text-fg">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.14em] focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to content
         </a>
@@ -141,6 +154,7 @@ export default function RootLayout({
         />
         <LangProvider>
         <ThemeProvider>
+        <MotionProvider>
           <ScrollProgress />
           <CardGlowTracker />
           <Nav />
@@ -148,6 +162,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+        </MotionProvider>
         </ThemeProvider>
         </LangProvider>
         <Analytics />

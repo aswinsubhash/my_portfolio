@@ -13,10 +13,14 @@ export type RevealVariant =
   | "blurIn"
   | "clipReveal";
 
-const EASE = [0.25, 1, 0.5, 1] as const;
+export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+export const SPRING_TACTILE = { type: "spring", stiffness: 420, damping: 32, mass: 0.8 } as const;
+export const SPRING_PILL = { type: "spring", stiffness: 500, damping: 36 } as const;
+
+const EASE = EDITORIAL_EASE;
 
 /** Shared in-view config — avoid tight negative margins that stall on mobile Safari. */
-export const revealViewport = { once: true, amount: 0.15 as const };
+export const revealViewport = { once: true, amount: "some" as const };
 
 export function createRevealVariants(
   reduce: boolean | null,
@@ -190,5 +194,61 @@ export function StaggerItem({
     <motion.div variants={variants} className={cn(className)}>
       {children}
     </motion.div>
+  );
+}
+
+type MaskRevealProps = {
+  children: React.ReactNode;
+  delay?: number;
+  duration?: number;
+  mode?: "mount" | "inView";
+  className?: string;
+  as?: "span" | "div";
+};
+
+export function MaskReveal({
+  children,
+  delay = 0,
+  duration = 0.7,
+  mode = "inView",
+  className,
+  as = "span",
+}: MaskRevealProps) {
+  const reduce = useReducedMotion();
+  const Wrapper = as === "div" ? "div" : "span";
+  const Tag = as === "div" ? motion.div : motion.span;
+  const display = as === "div" ? "block" : "inline-block";
+
+  const variants: Variants = {
+    hidden: {
+      y: reduce ? 0 : "105%",
+      opacity: reduce ? 1 : 0,
+    },
+    show: {
+      y: "0%",
+      opacity: 1,
+      transition: {
+        duration: reduce ? 0.01 : duration,
+        ease: EDITORIAL_EASE,
+        delay: reduce ? 0 : delay,
+      },
+    },
+  };
+
+  const inView = mode === "inView";
+
+  return (
+    <Wrapper className={cn(display, "overflow-hidden", className)}>
+      <Tag
+        className={cn(display, "will-change-transform")}
+        variants={variants}
+        initial="hidden"
+        {...(inView
+          ? { whileInView: "show", viewport: revealViewport }
+          : { animate: "show" })}
+      >
+        {children}
+      </Tag>
+    </Wrapper>
   );
 }

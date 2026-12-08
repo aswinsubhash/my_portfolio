@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
-import { createRevealVariants, revealViewport } from "@/components/ui/reveal";
+import { createRevealVariants, revealViewport, useRevealVariants, MaskReveal } from "@/components/ui/reveal";
+import { motion } from "motion/react";
 
 type SectionProps = React.HTMLAttributes<HTMLElement> & {
   id: string;
@@ -17,7 +18,7 @@ type SectionProps = React.HTMLAttributes<HTMLElement> & {
 export function Section({
   id,
   eyebrow,
-  eyebrowSigil,
+  eyebrowSigil: _eyebrowSigil,
   title,
   description,
   className,
@@ -26,23 +27,21 @@ export function Section({
   ...rest
 }: SectionProps) {
   const reduce = useReducedMotion();
+  const eyebrowVariants = useRevealVariants("fadeStart");
+  void _eyebrowSigil;
 
   return (
     <section
       id={id}
       className={cn(
-        "section-shell relative scroll-mt-20 px-6 pt-24 pb-28 sm:pt-32 sm:pb-36",
+        "section-shell relative scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32",
         className,
       )}
       {...rest}
     >
       <div
         aria-hidden="true"
-        className="section-divider pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/25 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="section-vignette pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border-strong to-transparent"
       />
 
       <div
@@ -58,30 +57,18 @@ export function Section({
                 initial="hidden"
                 whileInView="show"
                 viewport={revealViewport}
-                variants={createRevealVariants(reduce, "fadeStart")}
+                variants={eyebrowVariants}
                 transition={{ delay: reduce ? 0 : 0.05 }}
               >
-                {eyebrowSigil ? (
-                  <span className="eyebrow eyebrow--prompt">
-                    <span className="eyebrow__sigil">{eyebrowSigil}</span>
-                    {eyebrow}
-                  </span>
-                ) : (
-                  <span className="eyebrow">{eyebrow}</span>
-                )}
+                <span className="eyebrow">{eyebrow}</span>
               </motion.div>
             )}
             {title && (
-              <motion.h2
-                initial="hidden"
-                whileInView="show"
-                viewport={revealViewport}
-                variants={createRevealVariants(reduce, "fadeUp")}
-                transition={{ delay: reduce ? 0 : 0.1 }}
-                className="font-display text-balance text-4xl font-bold tracking-tight text-fg sm:text-5xl lg:text-[3.25rem]"
-              >
-                {title}
-              </motion.h2>
+              <MaskReveal as="div" delay={reduce ? 0 : 0.08}>
+                <h2 className="font-display text-3xl font-bold tracking-[var(--ls-title)] leading-[var(--lh-title)] text-fg sm:text-4xl lg:text-[3rem]">
+                  {title}
+                </h2>
+              </MaskReveal>
             )}
             {description && (
               <motion.p

@@ -1,46 +1,42 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Student } from "@phosphor-icons/react";
+import { Student, CalendarBlank } from "@phosphor-icons/react";
 import { Section } from "@/components/ui/section";
-import { Stagger } from "@/components/ui/reveal";
+import { Stagger, useRevealVariants } from "@/components/ui/reveal";
 import { useContent } from "@/lib/useContent";
 
 export function Education() {
   const { education, ui } = useContent();
+  const itemVariants = useRevealVariants("fadeUp");
   const reduce = useReducedMotion();
 
   return (
-    <Section id="education" title={ui.education.title}>
-      <Stagger className="flex flex-col gap-3" delayChildren={0.08} stagger={0.08}>
-        {education.map((e, i) => (
-          <motion.article
-            key={e.institution}
-            initial={{ opacity: 0, x: reduce ? 0 : -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: reduce ? 0.01 : 0.5,
-              delay: reduce ? 0 : i * 0.06,
-              ease: [0.25, 1, 0.5, 1],
-            }}
-            className="motion-card group grid gap-4 rounded-[var(--radius-card)] border border-border bg-bg-card/60 px-5 py-5 sm:grid-cols-[8.5rem_1fr_auto] sm:items-center sm:gap-8 sm:px-6"
+    <Section id="education" eyebrow={ui.education.eyebrow} title={ui.education.title}>
+      <Stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
+        {education.map((entry, i) => (
+          <motion.div
+            key={i}
+            variants={itemVariants}
+            transition={{ duration: reduce ? 0.01 : 0.5 }}
+            className="surface-card flex flex-col gap-4 p-5 sm:p-6"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent/80">
-              {e.duration}
-            </span>
-
-            <div className="min-w-0 flex flex-col gap-1.5">
-              <h3 className="font-display text-base font-semibold tracking-tight text-fg sm:text-lg">
-                {e.institution}
-              </h3>
-              <p className="text-[13px] leading-relaxed text-fg-muted">{e.degree}</p>
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-accent-dim text-accent">
+                <Student size={17} weight="duotone" aria-hidden="true" />
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-elev/70 px-2.5 py-1 font-mono text-[10px] tabular-nums text-fg-muted">
+                <CalendarBlank size={11} weight="bold" aria-hidden="true" className="text-accent/70" />
+                {entry.duration}
+              </span>
             </div>
-
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-border-strong bg-accent/10 text-accent transition-transform group-hover:scale-105">
-              <Student size={16} weight="regular" aria-hidden="true" />
-            </span>
-          </motion.article>
+            <div className="flex flex-col gap-1.5">
+              <h3 className="font-display text-base font-bold leading-snug tracking-[var(--ls-title)] text-fg">
+                {entry.degree}
+              </h3>
+              <p className="text-sm leading-relaxed text-fg-muted">{entry.institution}</p>
+            </div>
+          </motion.div>
         ))}
       </Stagger>
     </Section>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="relative px-6 py-28">
+    <div className="relative px-6 py-28">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-8">
         <Link
           href="/"
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         </Link>
         <header className="flex flex-col gap-3">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-            <span className="text-accent">$</span> privacy
+            privacy
           </p>
           <h1 className="font-display text-4xl font-bold tracking-tight text-fg">
             Privacy policy
@@ -66,6 +66,6 @@ export default function PrivacyPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
