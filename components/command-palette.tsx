@@ -312,7 +312,7 @@ export function CommandPalette() {
           <div
             aria-hidden="true"
             onClick={dispatchClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm touch-none"
           />
           <motion.section
             ref={dialogRef}
@@ -349,7 +349,7 @@ export function CommandPalette() {
                 ESC
               </button>
             </div>
-            <div id="command-list" role="listbox" aria-label={ui.palette.label} className="max-h-[55vh] overflow-y-auto p-2">
+            <div id="command-list" role="listbox" aria-label={ui.palette.label} className="max-h-[55dvh] overflow-y-auto overscroll-contain p-2">
               {filtered.length === 0 ? (
                 <p className="px-3 py-8 text-center text-sm text-fg-muted">{ui.palette.empty}</p>
               ) : (

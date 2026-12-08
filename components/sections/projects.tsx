@@ -233,7 +233,7 @@ function CaseStudySheet({
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm touch-none"
           onClick={onClose}
         />
         <motion.div
@@ -246,9 +246,9 @@ function CaseStudySheet({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: reduce ? 0 : 32, scale: reduce ? 1 : 0.98 }}
           transition={{ type: "spring", stiffness: 380, damping: 34 }}
-          className="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-border-strong bg-bg-card shadow-[0_32px_80px_-24px_rgba(0,0,0,0.6)] sm:rounded-3xl"
+          className="relative flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-border-strong bg-bg-card shadow-[0_32px_80px_-24px_rgba(0,0,0,0.6)] sm:rounded-3xl"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-border p-5 sm:p-7">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border p-5 sm:p-7">
             <div className="flex min-w-0 items-center gap-3">
               {media && (
                 <Image
@@ -288,7 +288,7 @@ function CaseStudySheet({
                 type="button"
                 onClick={copyLink}
                 aria-label={copied ? labels.linkCopied : labels.copyLink}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-fg-muted transition-colors hover:border-accent/40 hover:text-fg"
+                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-border text-xs font-medium text-fg-muted transition-colors hover:border-accent/40 hover:text-fg sm:w-auto sm:px-3"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copied ? (
@@ -301,7 +301,7 @@ function CaseStudySheet({
                       className="inline-flex items-center gap-1.5 text-success"
                     >
                       <Check size={13} weight="bold" aria-hidden="true" />
-                      {labels.linkCopied}
+                      <span className="hidden sm:inline">{labels.linkCopied}</span>
                     </motion.span>
                   ) : (
                     <motion.span
@@ -312,7 +312,7 @@ function CaseStudySheet({
                       className="inline-flex items-center gap-1.5"
                     >
                       <LinkSimple size={13} weight="bold" aria-hidden="true" />
-                      {labels.copyLink}
+                      <span className="hidden sm:inline">{labels.copyLink}</span>
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -329,7 +329,7 @@ function CaseStudySheet({
             </div>
           </div>
 
-          <div className="flex flex-col gap-6 overflow-y-auto p-5 sm:p-7">
+          <div className="flex flex-col gap-6 overflow-y-auto overscroll-contain p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7">
             {project.highlights && project.highlights.length > 0 && (
               <div className="flex flex-col gap-2.5">
                 <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent">

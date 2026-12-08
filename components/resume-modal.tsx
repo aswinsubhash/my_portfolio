@@ -62,7 +62,7 @@ export function ResumeModal() {
           <div
             aria-hidden="true"
             onClick={close}
-            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm touch-none"
           />
           <motion.section
             ref={dialogRef}
