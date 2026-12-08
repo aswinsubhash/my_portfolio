@@ -6,68 +6,55 @@ import { useContent } from "@/lib/useContent";
 export function About() {
   const { personal, skills, ui } = useContent();
   const spec = ui.about_spec;
+  const rows = [
+    { id: "base", key: spec.base, value: personal.location },
+    { id: "focus", key: spec.focus, value: spec.focusVal },
+    { id: "experience", key: spec.experience, value: spec.expVal },
+    { id: "platforms", key: spec.platforms, value: spec.platformsVal },
+  ];
 
   return (
-    <Section
-      id="about"
-      eyebrow={ui.about.eyebrow}
-      eyebrowSigil="$"
-      title={ui.about.title}
-    >
-      <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-20">
-        <div className="flex flex-col gap-6">
-          <p className="text-[15px] leading-relaxed text-fg-muted">{personal.bio}</p>
-          <div className="motion-card mt-2 overflow-hidden rounded-[var(--radius-card)] border border-border">
-            {[
-              { k: spec.base, v: personal.location },
-              { k: spec.focus, v: spec.focusVal },
-              { k: spec.experience, v: spec.expVal },
-              { k: spec.platforms, v: spec.platformsVal },
-              { k: spec.status, v: spec.available },
-            ].map(({ k, v }, i) => (
-              <div
-                key={k}
-                className={`flex items-center justify-between gap-3 px-4 py-3 font-mono text-sm ${i < 4 ? "border-b border-border" : ""}`}
-              >
-                <span className="text-[12px] tracking-tight text-fg-subtle">{k}</span>
-                <span className="flex items-center gap-2 text-[13px]">
-                  <span className="text-accent" aria-hidden="true">
-                    =
-                  </span>
-                  <span className={`font-medium ${i === 4 ? "text-success" : "text-fg"}`}>
-                    {v}
-                  </span>
+    <Section id="about" eyebrow={ui.about.eyebrow} title={ui.about.title}>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-14">
+        <div className="flex flex-col gap-8">
+          <p className="text-base leading-relaxed text-fg-muted sm:text-[17px]">
+            {personal.bio}
+          </p>
+          <div className="surface-panel flex flex-col divide-y divide-border p-0">
+            {rows.map((row) => (
+              <div key={row.id} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+                  {row.key}
                 </span>
+                <span className="text-end text-sm font-medium text-fg">{row.value}</span>
               </div>
             ))}
+            <div className="flex items-baseline justify-between gap-4 px-5 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+                {spec.status}
+              </span>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-fg">
+                <span className="status-ping" aria-hidden="true" />
+                {spec.available}
+              </span>
+            </div>
           </div>
         </div>
-
-        <div className="flex flex-col divide-y divide-border border-t border-border">
+        <div className="divide-y divide-border border-y border-border">
           {skills.map((group, i) => (
             <div
               key={i}
-              className="grid grid-cols-[100px_1fr] items-start gap-4 py-3 sm:grid-cols-[120px_1fr]"
+              className="grid gap-2 py-4 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:items-baseline sm:gap-6"
             >
-              <span className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
-                <span className="text-accent/70" aria-hidden="true">
-                  [
+              <div className="flex items-baseline justify-between gap-2 sm:justify-start">
+                <h3 className="font-mono text-xs font-medium text-fg">{group.group}</h3>
+                <span className="font-mono text-[10px] tabular-nums text-fg-subtle">
+                  {String(group.items.length).padStart(2, "0")}
                 </span>
-                {group.group}
-                <span className="text-accent/70" aria-hidden="true">
-                  ]
-                </span>
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((s) => (
-                  <span
-                    key={s}
-                    className="motion-chip inline-flex items-center rounded-sm border border-border bg-bg-elev/50 px-2.5 py-0.5 font-mono text-[11px] tracking-tight text-fg-muted hover:border-accent/50 hover:bg-accent-dim hover:text-fg hover:shadow-[0_0_12px_-4px_var(--color-accent-glow)]"
-                  >
-                    {s}
-                  </span>
-                ))}
               </div>
+              <p className="text-sm leading-relaxed text-fg-muted">
+                {group.items.join(" · ")}
+              </p>
             </div>
           ))}
         </div>

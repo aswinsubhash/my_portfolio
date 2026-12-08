@@ -8,7 +8,19 @@ export type Experience = {
   description: string[];
 };
 
+export type ProjectSlug =
+  | "m1-shipping"
+  | "okinawa-navi"
+  | "look-meal"
+  | "tabeh-gps"
+  | "rental-anshin-kun"
+  | "m1-cam"
+  | "m1-yard";
+
+export type ProjectMedia = { icon: string };
+
 export type Project = {
+  slug: ProjectSlug;
   title: string;
   summary: string;
   description: string[];
@@ -43,7 +55,7 @@ export const personal = {
   name: "Aswin Subhash",
   location: "Dubai, UAE",
   title: "Mobile Application Developer",
-  subtitle: "Flutter Expert · Cross-Platform Specialist",
+  subtitle: "Flutter & Dart · Android & iOS",
   tagline:
     "High-performance mobile applications. Clean architecture, scalable systems, production-grade delivery for Android & iOS.",
   bio: "3+ years building high-performance, scalable mobile applications with Flutter and Dart. Strong in clean architecture, state management, CI/CD automation, secure API integrations, and performance optimization. Track record of crash-free, production-grade apps with fast load times and efficient deployments. Experienced collaborating across teams, building real-time systems, and shipping to both Google Play and App Store.",
@@ -165,6 +177,7 @@ export const experience: Experience[] = [
 export const projects: Project[] = [
   {
     title: "M1 Shipping",
+    slug: "m1-shipping",
     summary:
       "Vehicle logistics platform for UAE, Oman & Iraq - migrated from native Android/iOS to Flutter in 30 days. Dual-flavor builds, full RTL/LTR, 6-language support.",
     description: [
@@ -184,6 +197,7 @@ export const projects: Project[] = [
   },
   {
     title: "Okinawa Navi",
+    slug: "okinawa-navi",
     summary:
       "Regional information app for Okinawa with live news, weather alerts, event updates, and gourmet recommendations. 10,000+ Android downloads.",
     description: [
@@ -202,13 +216,14 @@ export const projects: Project[] = [
   },
   {
     title: "Look Meal",
-    summary:
-      "Nutrition and food search app - calorie lookup, ingredients, packaged products, with advanced filtering and personalized food collections.",
+    slug: "look-meal",
+    summary:"Nutrition and food search app - calorie lookup, ingredients, packaged products, with advanced filtering and personalized food collections. 10,000+ downloads.",
     description: [
       "Created a cross-platform nutrition search app that lets users look up calories and nutrient details for dishes, ingredients, and packaged products with advanced sorting and filtering.",
       "Implemented stamp-collection rewards, in-app social sharing, and personalized food collections.",
-      "Published on Play Store and App Store, gaining steady adoption in Japan.",
+      "Published on Play Store and App Store with 10,000+ downloads in Japan.",
     ],
+    highlights: ["10,000+ downloads"],
     tags: ["Flutter", "REST APIs", "Search", "Gamification"],
     accent: "sky",
     links: {
@@ -218,6 +233,7 @@ export const projects: Project[] = [
   },
   {
     title: "Tabeh GPS",
+    slug: "tabeh-gps",
     summary:
       "Smart, secure real-time vehicle tracking with sub-second GPS, geofencing, fuel alerts, and trip playback. Used by fleet managers in Saudi Arabia.",
     description: [
@@ -238,6 +254,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rental Anshin Kun",
+    slug: "rental-anshin-kun",
     summary:
       "360° damage reporting system - connected Resident and Inspector apps with panoramic room views and QR-embedded uploads for Japanese property management.",
     description: [
@@ -252,6 +269,7 @@ export const projects: Project[] = [
   },
   {
     title: "M1 Cam",
+    slug: "m1-cam",
     summary:
       "Warehouse capture app for M1 Shipping teams - sign in, search lots, VINs, or containers, capture media, manage documents, save GPS location, and complete loading tasks.",
     description: [
@@ -266,6 +284,7 @@ export const projects: Project[] = [
   },
   {
     title: "M1 Yard",
+    slug: "m1-yard",
     summary:
       "Mobile operations app for selected-yard workflows - gate-pass verification, VIN scanning, vehicle movements, GPS location updates, stock browsing, and stock audits.",
     description: [
@@ -279,6 +298,21 @@ export const projects: Project[] = [
     highlights: ["Yard operations", "VIN scanning", "Excel audit reports"],
   },
 ];
+
+export const projectMedia: Partial<Record<ProjectSlug, ProjectMedia>> = {
+  "m1-shipping": {
+    icon: "/projects/m1-shipping/icon.jpg",
+  },
+  "okinawa-navi": {
+    icon: "/projects/okinawa-navi/icon.jpg",
+  },
+  "look-meal": {
+    icon: "/projects/look-meal/icon.jpg",
+  },
+  "tabeh-gps": {
+    icon: "/projects/tabeh-gps/icon.jpg",
+  },
+};
 
 export const education: Education[] = [
   {
@@ -449,9 +483,9 @@ export const certifications: Certification[] = [
 
 export const navSections = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },

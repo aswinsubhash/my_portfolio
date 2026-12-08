@@ -1,4 +1,6 @@
 import type { Lang } from "./i18n";
+import type { ContactValidationMessages } from "./contact-form";
+import { defaultContactValidationMessages } from "./contact-form";
 import {
   personal as enPersonal,
   skills as enSkills,
@@ -21,7 +23,20 @@ type NavSection = { id: string; label: string };
 export type UI = {
   about: { eyebrow: string; title: string };
   experience: { eyebrow: string; title: string };
-  projects: { eyebrow: string; title: string; desc: string };
+  projects: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    filters: { all: string; published: string; enterprise: string };
+    inspect: string;
+    close: string;
+    highlightsLabel: string;
+    architectureLabel: string;
+    storeLinksLabel: string;
+    internalApp: string;
+    copyLink: string;
+    linkCopied: string;
+  };
   education: { eyebrow: string; title: string };
   certifications: {
     eyebrow: string;
@@ -31,6 +46,11 @@ export type UI = {
     credentialId: string;
     skills: string;
     categories: Record<CertificationCategory, string>;
+    allFilter: string;
+    showAll: string;
+    showLess: string;
+    copied: string;
+    copyId: string;
   };
   contact: {
     eyebrow: string;
@@ -44,9 +64,31 @@ export type UI = {
     sending: string;
     sent: string;
     sentDesc: string;
+    sendAnother: string;
+    sendError: string;
+    directEmailPrompt: string;
+    emailCopied: string;
+    validation: ContactValidationMessages;
+    fieldsReady: string;
+    minCharsHint: string;
+    verified: string;
   };
+  resumeModal: { title: string; download: string; openTab: string; close: string };
+  palette: {
+    open: string; label: string; placeholder: string; empty: string;
+    previewResume: string; copyEmail: string; emailCopied: string;
+    groups: { sections: string; projects: string; actions: string; preferences: string };
+    hints: { navigate: string; select: string; close: string };
+  };
+  theme: { label: string; system: string; light: string; dark: string };
+  footer: { privacy: string; terms: string; backToTop: string };
+  notFound: { title: string; desc: string; home: string; contact: string };
   nav: { resume: string; downloadResume: string };
-  hero: { viewProjects: string; resume: string; sayHello: string };
+  hero: {
+    viewProjects: string;
+    resume: string;
+    sayHello: string;
+  };
   about_spec: {
     base: string; focus: string; experience: string;
     platforms: string; status: string; available: string;
@@ -71,9 +113,9 @@ const ar: Translations = {
     ...enPersonal,
     location: "دبي، الإمارات",
     title: "مطوّر تطبيقات الجوال",
-    subtitle: "خبير Flutter · متخصص متعدد المنصات",
+    subtitle: "Flutter و Dart · Android و iOS",
     tagline:
-      "تطبيقات جوال عالية الأداء. معمارية نظيفة، أنظمة قابلة للتوسع، تسليم احترافي لـ Android و iOS.",
+      "أطوّر تطبيقات Flutter إنتاجية لنظامي iOS وAndroid — من ترحيل تطبيق أصلي خلال 30 يوماً عبر 3 دول إلى إطلاقات تجاوزت 10 آلاف تحميل في اليابان والإمارات.",
     bio: "أكثر من 3 سنوات في بناء تطبيقات جوال عالية الأداء باستخدام Flutter وDart. خبرة قوية في المعمارية النظيفة وإدارة الحالة وأتمتة CI/CD وتكامل الـ APIs الآمنة وتحسين الأداء. سجل حافل بتطبيقات خالية من الأعطال وجاهزة للإنتاج مع أوقات تحميل سريعة ونشر فعّال. خبرة في العمل ضمن فرق متعددة، وبناء أنظمة في الوقت الفعلي، وإطلاق تطبيقات على Google Play وApp Store.",
   },
 
@@ -161,6 +203,7 @@ const ar: Translations = {
   projects: [
     {
       title: "M1 Shipping",
+      slug: "m1-shipping",
       summary:
         "منصة لوجستية للمركبات في الإمارات وعُمان والعراق - تم ترحيلها من Android/iOS الأصلي إلى Flutter في 30 يومًا. بنيات ثنائية النكهة، دعم كامل RTL/LTR، 6 لغات.",
       description: [
@@ -180,6 +223,7 @@ const ar: Translations = {
     },
     {
       title: "Okinawa Navi",
+      slug: "okinawa-navi",
       summary:
         "تطبيق معلومات منطقة أوكيناوا مع آخر الأخبار وتنبيهات الطقس وتحديثات الفعاليات وتوصيات المطاعم. أكثر من 10,000 تحميل على Android.",
       description: [
@@ -198,13 +242,14 @@ const ar: Translations = {
     },
     {
       title: "Look Meal",
-      summary:
-        "تطبيق بحث عن التغذية والطعام - بحث السعرات الحرارية والمكونات والمنتجات المعبأة، مع تصفية متقدمة وتجميعات طعام مخصصة.",
+      slug: "look-meal",
+      summary:"تطبيق بحث عن التغذية والطعام - بحث السعرات الحرارية والمكونات والمنتجات المعبأة، مع تصفية متقدمة وتجميعات طعام مخصصة. أكثر من 10,000 تحميل.",
       description: [
         "أنشأ تطبيق بحث تغذية متعدد المنصات يتيح للمستخدمين البحث عن السعرات الحرارية والمعلومات الغذائية للأطباق والمكونات والمنتجات المعبأة مع فرز وتصفية متقدمة.",
         "طبّق مكافآت جمع الطوابع والمشاركة الاجتماعية داخل التطبيق وتجميعات الطعام المخصصة.",
-        "نُشر على Play Store وApp Store، محققًا تبنّيًا ثابتًا في اليابان.",
+        "نُشر على Play Store وApp Store بأكثر من 10,000 تحميل في اليابان.",
       ],
+      highlights: ["أكثر من 10,000 تحميل"],
       tags: ["Flutter", "REST APIs", "Search", "Gamification"],
       accent: "sky",
       links: {
@@ -214,6 +259,7 @@ const ar: Translations = {
     },
     {
       title: "Tabeh GPS",
+      slug: "tabeh-gps",
       summary:
         "تتبع مركبات ذكي وآمن في الوقت الفعلي مع GPS بدقة دون الثانية وتحديد جغرافي وتنبيهات وقود وإعادة تشغيل الرحلات. يستخدمه مديرو الأساطيل في المملكة العربية السعودية.",
       description: [
@@ -234,6 +280,7 @@ const ar: Translations = {
     },
     {
       title: "Rental Anshin Kun",
+      slug: "rental-anshin-kun",
       summary:
         "نظام تقارير أضرار بزاوية 360° - تطبيقا السكان والمفتشين المترابطان مع مشاهدات بانورامية ورفع مدمج بـ QR لإدارة العقارات اليابانية.",
       description: [
@@ -248,6 +295,7 @@ const ar: Translations = {
     },
     {
       title: "M1 Cam",
+      slug: "m1-cam",
       summary:
         "تطبيق التقاط ميداني لمستودعات M1 Shipping - تسجيل الدخول، البحث عن Lot أو VIN أو Container، التقاط الوسائط، إدارة المستندات، حفظ GPS، وإكمال مهام التحميل.",
       description: [
@@ -262,6 +310,7 @@ const ar: Translations = {
     },
     {
       title: "M1 Yard",
+      slug: "m1-yard",
       summary:
         "تطبيق عمليات جوال لسير العمل داخل الساحة المحددة - تحقق من تصاريح البوابة، مسح VIN، حركة المركبات، تحديث GPS، تصفح المخزون، وتدقيق المخزون.",
       description: [
@@ -298,9 +347,9 @@ const ar: Translations = {
 
   navSections: [
     { id: "home", label: "الرئيسية" },
-    { id: "about", label: "عن" },
-    { id: "experience", label: "الخبرات" },
     { id: "projects", label: "المشاريع" },
+    { id: "experience", label: "الخبرات" },
+    { id: "about", label: "عن" },
     { id: "education", label: "التعليم" },
     { id: "certifications", label: "الشهادات" },
     { id: "contact", label: "تواصل" },
@@ -313,12 +362,26 @@ const ar: Translations = {
       eyebrow: "المشاريع",
       title: "منتجات مُطلقة.",
       desc: "7 تطبيقات في الإنتاج. تعمل في الإمارات واليابان والمملكة العربية السعودية وأكثر.",
+      filters: { all: "الكل", published: "منشورة", enterprise: "للشركات" },
+      inspect: "معاينة",
+      close: "إغلاق",
+      highlightsLabel: "أبرز النقاط",
+      architectureLabel: "البنية",
+      storeLinksLabel: "روابط المتاجر",
+      internalApp: "تطبيق داخلي",
+      copyLink: "نسخ الرابط",
+      linkCopied: "تم نسخ الرابط",
     },
     education: { eyebrow: "التعليم", title: "السجل الأكاديمي." },
     certifications: {
       eyebrow: "الشهادات",
       title: "الشهادات.",
       desc: "شهادات في الذكاء الاصطناعي وسير عمل الوكلاء وFlutter وعلوم الحاسب تدعم العمل المنتج.",
+      allFilter: "الكل",
+      showAll: "عرض الكل",
+      showLess: "عرض أقل",
+      copied: "تم النسخ",
+      copyId: "نسخ المعرّف",
       issued: "تاريخ الإصدار",
       credentialId: "معرّف الشهادة",
       skills: "المهارات",
@@ -344,9 +407,40 @@ const ar: Translations = {
       sending: "جارٍ الإرسال...",
       sent: "تم الإرسال.",
       sentDesc: "شكرًا على تواصلك. سأرد عليك قريبًا.",
+      sendAnother: "إرسال رسالة أخرى",
+      sendError: "تعذر إرسال رسالتك. يرجى المحاولة مرة أخرى.",
+      directEmailPrompt: "تفضّل البريد الإلكتروني؟",
+      emailCopied: "تم النسخ",
+      validation: {
+        nameRequired: "يرجى إدخال اسمك.",
+        nameMin: "يجب أن يتكون الاسم من حرفين على الأقل.",
+        nameMax: "يجب ألا يتجاوز الاسم 120 حرفاً.",
+        emailRequired: "يرجى إدخال بريدك الإلكتروني.",
+        emailInvalid: "أدخل بريداً إلكترونياً صالحاً (مثل name@domain.com).",
+        emailMax: "عنوان البريد الإلكتروني طويل جداً.",
+        subjectRequired: "يرجى كتابة موضوع مختصر.",
+        subjectMin: "يجب أن يتكون الموضوع من 3 أحرف على الأقل.",
+        subjectMax: "يجب ألا يتجاوز الموضوع 200 حرف.",
+        messageRequired: "يرجى كتابة رسالتك.",
+        messageMin: "أضف 10 أحرف على الأقل لتوضيح التفاصيل.",
+        messageMax: "يجب ألا تتجاوز الرسالة 4,000 حرف.",
+        captchaRequired: "يرجى إكمال التحقق الأمني قبل الإرسال.",
+      },
+      fieldsReady: "جاهز",
+      minCharsHint: "الحد الأدنى 10",
+      verified: "تم التحقق",
     },
+    theme: { label: "المظهر", system: "مظهر النظام", light: "المظهر الفاتح", dark: "المظهر الداكن" },
+    footer: { privacy: "الخصوصية", terms: "الشروط", backToTop: "العودة للأعلى" },
+    notFound: { title: "الصفحة غير موجودة.", desc: "هذا المسار غير موجود على الموقع. عد للرئيسية أو افتح نموذج التواصل.", home: "الرئيسية", contact: "تواصل" },
+    resumeModal: { title: "معاينة السيرة الذاتية", download: "تحميل PDF", openTab: "فتح في تبويب جديد", close: "إغلاق المعاينة" },
+    palette: { open: "فتح لوحة الأوامر", label: "لوحة الأوامر", placeholder: "انتقل إلى قسم أو مشروع أو مظهر أو لغة…", empty: "لا توجد نتائج مطابقة.", previewResume: "معاينة وتحميل السيرة الذاتية", copyEmail: "نسخ البريد الإلكتروني", emailCopied: "تم نسخ البريد", groups: { sections: "الأقسام", projects: "المشاريع", actions: "إجراءات سريعة", preferences: "التفضيلات" }, hints: { navigate: "تنقّل", select: "اختيار", close: "إغلاق" } },
     nav: { resume: "السيرة الذاتية", downloadResume: "تحميل السيرة الذاتية" },
-    hero: { viewProjects: "عرض المشاريع", resume: "السيرة الذاتية", sayHello: "مرحبًا" },
+    hero: {
+      viewProjects: "عرض المشاريع",
+      resume: "السيرة الذاتية",
+      sayHello: "مرحبًا",
+    },
     about_spec: {
       base: "القاعدة",
       focus: "التركيز",
@@ -358,7 +452,7 @@ const ar: Translations = {
       expVal: "+3 سنوات",
       platformsVal: "Android · iOS",
     },
-    featured: "[ مميز ]",
+    featured: "مميز",
   },
 };
 
@@ -369,12 +463,26 @@ const enUI: UI = {
     eyebrow: "Projects",
     title: "Shipped products.",
     desc: "7 production apps. Live across UAE, Japan, Saudi Arabia, and beyond.",
+    filters: { all: "All", published: "Published", enterprise: "Enterprise" },
+    inspect: "Inspect",
+    close: "Close",
+    highlightsLabel: "Highlights",
+    architectureLabel: "Architecture",
+    storeLinksLabel: "Store links",
+    internalApp: "Internal app",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
   },
   education: { eyebrow: "Education", title: "Academic record." },
   certifications: {
     eyebrow: "Certifications",
     title: "Certifications.",
     desc: "AI, agentic workflow, Flutter, and computer-science credentials that back the shipped work.",
+    allFilter: "All",
+    showAll: "Show all",
+    showLess: "Show less",
+    copied: "Copied",
+    copyId: "Copy ID",
     issued: "Issued",
     credentialId: "Credential ID",
     skills: "Skills",
@@ -400,9 +508,26 @@ const enUI: UI = {
     sending: "Sending…",
     sent: "Message sent.",
     sentDesc: "Thanks for reaching out. I'll get back to you shortly.",
+    sendAnother: "Send another message",
+    sendError: "Could not send your message. Please try again.",
+    directEmailPrompt: "Prefer email?",
+    emailCopied: "Copied",
+    validation: defaultContactValidationMessages,
+    fieldsReady: "ready",
+    minCharsHint: "min 10",
+    verified: "Verified",
   },
+  theme: { label: "Theme", system: "System theme", light: "Light theme", dark: "Dark theme" },
+  footer: { privacy: "Privacy", terms: "Terms", backToTop: "Back to top" },
+  notFound: { title: "Route not found.", desc: "This path does not exist on this site. Head home or open the contact form.", home: "Home", contact: "Contact" },
+  resumeModal: { title: "Resume Preview", download: "Download PDF", openTab: "Open in new tab", close: "Close preview" },
+  palette: { open: "Open command palette", label: "Command palette", placeholder: "Jump to section, project, theme, or language…", empty: "No matching commands.", previewResume: "Preview & Download Resume", copyEmail: "Copy email address", emailCopied: "Email copied", groups: { sections: "Sections", projects: "Projects", actions: "Quick Actions", preferences: "Preferences" }, hints: { navigate: "navigate", select: "select", close: "close" } },
   nav: { resume: "Resume", downloadResume: "Download Resume" },
-  hero: { viewProjects: "View Projects", resume: "Resume", sayHello: "Say Hello" },
+  hero: {
+    viewProjects: "View Projects",
+    resume: "Resume",
+    sayHello: "Say Hello",
+  },
   about_spec: {
     base: "base",
     focus: "focus",
@@ -414,7 +539,7 @@ const enUI: UI = {
     expVal: "3+ years",
     platformsVal: "Android · iOS",
   },
-  featured: "[ featured ]",
+  featured: "Featured",
 };
 
 const en: Translations = {
@@ -433,9 +558,9 @@ const ja: Translations = {
     ...enPersonal,
     location: "ドバイ、UAE",
     title: "モバイルアプリ開発者",
-    subtitle: "Flutterエキスパート · クロスプラットフォームスペシャリスト",
+    subtitle: "Flutter · Dart · Android & iOS",
     tagline:
-      "高性能モバイルアプリ。クリーンアーキテクチャ、スケーラブルなシステム、AndroidとiOSへのプロフェッショナルな納品。",
+      "iOS・Android向けの本番Flutterアプリを開発。3カ国向けネイティブアプリの30日間移行から、日本・UAEで1万DL超のコンシューマーアプリまで手がけています。",
     bio: "3年以上、FlutterとDartで高性能モバイルアプリを開発してきました。クリーンアーキテクチャ、状態管理、CI/CDオートメーション、セキュアなAPI統合、パフォーマンス最適化に豊富な経験を持ちます。クラッシュフリーでプロダクション対応のアプリ、高速な読み込み、効率的なデプロイを実現してきた確かな実績があります。チームでの協力、リアルタイムシステムの構築、Google PlayおよびApp Storeへのアプリリリース経験があります。",
   },
 
@@ -523,6 +648,7 @@ const ja: Translations = {
   projects: [
     {
       title: "M1 Shipping",
+      slug: "m1-shipping",
       summary:
         "UAE・オマーン・イラク向け車両物流プラットフォーム - Android/iOSネイティブから30日でFlutterに移行。デュアルフレーバー、完全RTL/LTR対応、6言語サポート。",
       description: [
@@ -542,6 +668,7 @@ const ja: Translations = {
     },
     {
       title: "Okinawa Navi",
+      slug: "okinawa-navi",
       summary:
         "沖縄地域情報アプリ - 最新ニュース、天気アラート、イベント情報、レストラン情報を提供。Androidで1万ダウンロード以上。",
       description: [
@@ -560,13 +687,14 @@ const ja: Translations = {
     },
     {
       title: "Look Meal",
-      summary:
-        "栄養・食品検索アプリ - カロリー・食材・パッケージ食品の検索、高度なフィルタリング、カスタム食品コレクション機能を提供。",
+      slug: "look-meal",
+      summary:"栄養・食品検索アプリ - カロリー・食材・パッケージ食品の検索、高度なフィルタリング、カスタム食品コレクション機能を提供。1万ダウンロード以上。",
       description: [
         "料理・食材・パッケージ食品のカロリーと栄養情報を高度な並び替え・フィルタリングで検索できるクロスプラットフォーム栄養検索アプリを開発。",
         "スタンプラリー報酬・アプリ内ソーシャルシェア・カスタム食品コレクション機能を実装。",
-        "Play StoreおよびApp Storeに配信し、日本での安定したユーザー獲得を達成。",
+        "Play StoreおよびApp Storeに配信し、日本で1万ダウンロード以上を達成。",
       ],
+      highlights: ["1万DL以上"],
       tags: ["Flutter", "REST APIs", "Search", "Gamification"],
       accent: "sky",
       links: {
@@ -576,6 +704,7 @@ const ja: Translations = {
     },
     {
       title: "Tabeh GPS",
+      slug: "tabeh-gps",
       summary:
         "スマートかつセキュアなリアルタイム車両追跡 - サブ秒GPS精度、ジオフェンシング、燃料アラート、運行履歴再生。サウジアラビアのフリート管理者に利用されています。",
       description: [
@@ -596,6 +725,7 @@ const ja: Translations = {
     },
     {
       title: "Rental Anshin Kun",
+      slug: "rental-anshin-kun",
       summary:
         "360度損傷報告システム - 入居者・検査員向け連携アプリ、パノラマビュー、QRコード付き統合写真アップロードで日本の不動産管理をサポート。",
       description: [
@@ -610,6 +740,7 @@ const ja: Translations = {
     },
     {
       title: "M1 Cam",
+      slug: "m1-cam",
       summary:
         "M1 Shipping倉庫向けキャプチャアプリ - ログイン、Lot・VIN・Container検索、メディア撮影、書類管理、GPS保存、積込完了までを一つのモバイルフローで実行。",
       description: [
@@ -624,6 +755,7 @@ const ja: Translations = {
     },
     {
       title: "M1 Yard",
+      slug: "m1-yard",
       summary:
         "選択したヤード内の業務向けモバイル運用アプリ - ゲートパス確認、VINスキャン、車両移動、GPS位置更新、在庫閲覧、在庫監査に対応。",
       description: [
@@ -660,9 +792,9 @@ const ja: Translations = {
 
   navSections: [
     { id: "home", label: "ホーム" },
-    { id: "about", label: "概要" },
-    { id: "experience", label: "経歴" },
     { id: "projects", label: "プロジェクト" },
+    { id: "experience", label: "経歴" },
+    { id: "about", label: "概要" },
     { id: "education", label: "学歴" },
     { id: "certifications", label: "認定資格" },
     { id: "contact", label: "連絡先" },
@@ -675,12 +807,26 @@ const ja: Translations = {
       eyebrow: "プロジェクト",
       title: "リリース済みプロダクト。",
       desc: "7つの本番アプリ。UAE・日本・サウジアラビアなどで稼働中。",
+      filters: { all: "すべて", published: "公開済み", enterprise: "エンタープライズ" },
+      inspect: "詳細",
+      close: "閉じる",
+      highlightsLabel: "ハイライト",
+      architectureLabel: "アーキテクチャ",
+      storeLinksLabel: "ストアリンク",
+      internalApp: "社内アプリ",
+      copyLink: "リンクをコピー",
+      linkCopied: "コピーしました",
     },
     education: { eyebrow: "学歴", title: "学歴記録。" },
     certifications: {
       eyebrow: "認定資格",
       title: "認定資格。",
       desc: "AI、エージェントワークフロー、Flutter、コンピュータサイエンスの実務を裏付ける資格です。",
+      allFilter: "すべて",
+      showAll: "すべて表示",
+      showLess: "表示を減らす",
+      copied: "コピーしました",
+      copyId: "IDをコピー",
       issued: "発行",
       credentialId: "認定ID",
       skills: "スキル",
@@ -706,9 +852,40 @@ const ja: Translations = {
       sending: "送信中…",
       sent: "送信完了。",
       sentDesc: "ご連絡ありがとうございます。近日中にご返信いたします。",
+      sendAnother: "別のメッセージを送る",
+      sendError: "メッセージを送信できませんでした。もう一度お試しください。",
+      directEmailPrompt: "メールでのご連絡はこちら：",
+      emailCopied: "コピーしました",
+      validation: {
+        nameRequired: "お名前を入力してください。",
+        nameMin: "お名前は2文字以上で入力してください。",
+        nameMax: "お名前は120文字以内で入力してください。",
+        emailRequired: "メールアドレスを入力してください。",
+        emailInvalid: "有効なメールアドレスを入力してください（例：name@domain.com）。",
+        emailMax: "メールアドレスが長すぎます。",
+        subjectRequired: "件名を入力してください。",
+        subjectMin: "件名は3文字以上で入力してください。",
+        subjectMax: "件名は200文字以内で入力してください。",
+        messageRequired: "メッセージを入力してください。",
+        messageMin: "内容を把握できるよう10文字以上入力してください。",
+        messageMax: "メッセージは4,000文字以内で入力してください。",
+        captchaRequired: "送信前にセキュリティチェックを完了してください。",
+      },
+      fieldsReady: "入力完了",
+      minCharsHint: "最低10文字",
+      verified: "確認済み",
     },
+    theme: { label: "テーマ", system: "システム設定", light: "ライト", dark: "ダーク" },
+    footer: { privacy: "プライバシー", terms: "利用規約", backToTop: "トップへ戻る" },
+    notFound: { title: "ページが見つかりません。", desc: "このパスは存在しません。ホームに戻るかお問い合わせフォームをご利用ください。", home: "ホーム", contact: "お問い合わせ" },
+    resumeModal: { title: "履歴書プレビュー", download: "PDFをダウンロード", openTab: "新しいタブで開く", close: "プレビューを閉じる" },
+    palette: { open: "コマンドパレットを開く", label: "コマンドパレット", placeholder: "セクション・プロジェクト・テーマ・言語を検索…", empty: "一致するコマンドがありません。", previewResume: "履歴書をプレビュー・ダウンロード", copyEmail: "メールアドレスをコピー", emailCopied: "コピーしました", groups: { sections: "セクション", projects: "プロジェクト", actions: "クイックアクション", preferences: "設定" }, hints: { navigate: "移動", select: "実行", close: "閉じる" } },
     nav: { resume: "履歴書", downloadResume: "履歴書をダウンロード" },
-    hero: { viewProjects: "プロジェクトを見る", resume: "履歴書", sayHello: "挨拶する" },
+    hero: {
+      viewProjects: "プロジェクトを見る",
+      resume: "履歴書",
+      sayHello: "挨拶する",
+    },
     about_spec: {
       base: "拠点",
       focus: "専門",
@@ -720,7 +897,7 @@ const ja: Translations = {
       expVal: "3年以上",
       platformsVal: "Android · iOS",
     },
-    featured: "[ 注目 ]",
+    featured: "注目",
   },
 };
 
@@ -729,9 +906,9 @@ const de: Translations = {
     ...enPersonal,
     location: "Dubai, VAE",
     title: "Mobile-App-Entwickler",
-    subtitle: "Flutter-Experte · Cross-Platform-Spezialist",
+    subtitle: "Flutter & Dart · Android & iOS",
     tagline:
-      "Hochleistungs-Mobile-Apps. Saubere Architektur, skalierbare Systeme, professionelle Lieferung für Android & iOS.",
+      "Produktiv-Apps mit Flutter für iOS & Android — von einer 30-tägigen Native-Migration für 3 Länder bis zu Consumer-Launches mit über 10.000 Downloads in Japan und den VAE.",
     bio: "Über 3 Jahre Erfahrung in der Entwicklung hochleistungsfähiger, skalierbarer Mobile-Apps mit Flutter und Dart. Fundierte Kenntnisse in Clean Architecture, State Management, CI/CD-Automatisierung, sicheren API-Integrationen und Performance-Optimierung. Nachgewiesene Erfolge bei absturzfreien, produktionsreifen Apps mit schnellen Ladezeiten und effizienten Deployments. Erfahrung in der Teamarbeit, beim Aufbau von Echtzeitsystemen und beim Launch auf Google Play und App Store.",
   },
 
@@ -819,6 +996,7 @@ const de: Translations = {
   projects: [
     {
       title: "M1 Shipping",
+      slug: "m1-shipping",
       summary:
         "Fahrzeuglogistikplattform für VAE, Oman und Irak - migriert von nativem Android/iOS zu Flutter in 30 Tagen. Dual-Flavor-Builds, vollständige RTL/LTR-Unterstützung, 6 Sprachen.",
       description: [
@@ -838,6 +1016,7 @@ const de: Translations = {
     },
     {
       title: "Okinawa Navi",
+      slug: "okinawa-navi",
       summary:
         "Regionalinformations-App für Okinawa mit aktuellen Nachrichten, Wetterwarnungen, Veranstaltungen und Restaurantempfehlungen. Über 10.000 Downloads auf Android.",
       description: [
@@ -856,13 +1035,14 @@ const de: Translations = {
     },
     {
       title: "Look Meal",
-      summary:
-        "Ernährungs- und Lebensmittel-Such-App - Kaloriensuche für Gerichte, Zutaten und verpackte Produkte mit erweiterter Filterung und benutzerdefinierten Sammlungen.",
+      slug: "look-meal",
+      summary:"Ernährungs- und Lebensmittel-Such-App - Kaloriensuche für Gerichte, Zutaten und verpackte Produkte mit erweiterter Filterung und benutzerdefinierten Sammlungen. Über 10.000 Downloads.",
       description: [
         "Entwickelte eine plattformübergreifende Ernährungssuch-App, mit der Nutzer Kalorien und Nährwertinfos für Gerichte, Zutaten und verpackte Produkte mit erweiterter Sortierung und Filterung suchen können.",
         "Implementierte Stempel-Sammel-Belohnungen, In-App-Social-Sharing und benutzerdefinierte Lebensmittelsammlungen.",
-        "Im Play Store und App Store mit stabiler Nutzerbasis in Japan veröffentlicht.",
+        "Im Play Store und App Store mit über 10.000 Downloads in Japan veröffentlicht.",
       ],
+      highlights: ["10.000+ Downloads"],
       tags: ["Flutter", "REST APIs", "Search", "Gamification"],
       accent: "sky",
       links: {
@@ -872,6 +1052,7 @@ const de: Translations = {
     },
     {
       title: "Tabeh GPS",
+      slug: "tabeh-gps",
       summary:
         "Intelligentes Echtzeit-Fahrzeugtracking mit Sub-Sekunden-GPS, Geofencing, Kraftstoffwarnungen und Fahrthistorie. Wird von Flottenmanagern in Saudi-Arabien genutzt.",
       description: [
@@ -892,6 +1073,7 @@ const de: Translations = {
     },
     {
       title: "Rental Anshin Kun",
+      slug: "rental-anshin-kun",
       summary:
         "360°-Schadenserfassungssystem - verknüpfte Mieter- und Prüfer-Apps mit Panoramaansichten und QR-basiertem Foto-Upload für japanisches Immobilienmanagement.",
       description: [
@@ -906,6 +1088,7 @@ const de: Translations = {
     },
     {
       title: "M1 Cam",
+      slug: "m1-cam",
       summary:
         "Warehouse-Capture-App für M1 Shipping-Teams - Anmeldung, Suche nach Lot, VIN oder Container, Medienerfassung, Dokumentenverwaltung, GPS-Speicherung und Abschluss von Ladeaufgaben.",
       description: [
@@ -920,6 +1103,7 @@ const de: Translations = {
     },
     {
       title: "M1 Yard",
+      slug: "m1-yard",
       summary:
         "Mobile Operations-App für ausgewählte Yard-Workflows - Gate-Pass-Prüfung, VIN-Scanning, Fahrzeugbewegungen, GPS-Updates, Bestandsübersicht und Stock Audits.",
       description: [
@@ -956,9 +1140,9 @@ const de: Translations = {
 
   navSections: [
     { id: "home", label: "Start" },
-    { id: "about", label: "Über" },
-    { id: "experience", label: "Erfahrung" },
     { id: "projects", label: "Projekte" },
+    { id: "experience", label: "Erfahrung" },
+    { id: "about", label: "Über" },
     { id: "education", label: "Bildung" },
     { id: "certifications", label: "Zertifikate" },
     { id: "contact", label: "Kontakt" },
@@ -971,12 +1155,26 @@ const de: Translations = {
       eyebrow: "Projekte",
       title: "Ausgelieferte Produkte.",
       desc: "7 Produktions-Apps. Live in den VAE, Japan, Saudi-Arabien und darüber hinaus.",
+      filters: { all: "Alle", published: "Veröffentlicht", enterprise: "Enterprise" },
+      inspect: "Ansehen",
+      close: "Schließen",
+      highlightsLabel: "Highlights",
+      architectureLabel: "Architektur",
+      storeLinksLabel: "Store-Links",
+      internalApp: "Interne App",
+      copyLink: "Link kopieren",
+      linkCopied: "Link kopiert",
     },
     education: { eyebrow: "Bildung", title: "Akademischer Werdegang." },
     certifications: {
       eyebrow: "Zertifikate",
       title: "Zertifikate.",
       desc: "Nachweise für KI, agentische Workflows, Flutter und Informatikgrundlagen, die die ausgelieferte Arbeit stützen.",
+      allFilter: "Alle",
+      showAll: "Alle anzeigen",
+      showLess: "Weniger anzeigen",
+      copied: "Kopiert",
+      copyId: "ID kopieren",
       issued: "Ausgestellt",
       credentialId: "Zertifikats-ID",
       skills: "Skills",
@@ -991,6 +1189,28 @@ const de: Translations = {
       desc: "Offen für Stellen, Freelance-Projekte und Produktgespräche.",
       sendMessage: "Nachricht senden",
       sendMessageDesc: "Teile Kontext, Zeitplan oder Stellendetails mit und ich antworte mit dem nächsten Schritt.",
+      sendAnother: "Weitere Nachricht senden",
+      sendError: "Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.",
+      directEmailPrompt: "Lieber per E-Mail?",
+      emailCopied: "Kopiert",
+      validation: {
+        nameRequired: "Bitte gib deinen Namen ein.",
+        nameMin: "Der Name muss mindestens 2 Zeichen lang sein.",
+        nameMax: "Der Name darf maximal 120 Zeichen lang sein.",
+        emailRequired: "Bitte gib deine E-Mail-Adresse ein.",
+        emailInvalid: "Gib eine gültige E-Mail-Adresse ein (z. B. name@domain.com).",
+        emailMax: "Die E-Mail-Adresse ist zu lang.",
+        subjectRequired: "Bitte gib einen kurzen Betreff ein.",
+        subjectMin: "Der Betreff muss mindestens 3 Zeichen lang sein.",
+        subjectMax: "Der Betreff darf maximal 200 Zeichen lang sein.",
+        messageRequired: "Bitte schreibe eine Nachricht.",
+        messageMin: "Schreibe mindestens 10 Zeichen für genügend Kontext.",
+        messageMax: "Die Nachricht darf maximal 4.000 Zeichen lang sein.",
+        captchaRequired: "Bitte schließe die Sicherheitsprüfung vor dem Senden ab.",
+      },
+      fieldsReady: "bereit",
+      minCharsHint: "min. 10",
+      verified: "Verifiziert",
       fields: { name: "Name", email: "E-Mail", subject: "Betreff", message: "Nachricht" },
       placeholders: {
         name: "Aswin Subhash…",
@@ -1003,8 +1223,17 @@ const de: Translations = {
       sent: "Nachricht gesendet.",
       sentDesc: "Danke für deine Nachricht. Ich werde mich in Kürze melden.",
     },
+    theme: { label: "Design", system: "System", light: "Hell", dark: "Dunkel" },
+    footer: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", backToTop: "Nach oben" },
+    notFound: { title: "Seite nicht gefunden.", desc: "Dieser Pfad existiert hier nicht. Kehre zur Startseite zurück oder öffne das Kontaktformular.", home: "Startseite", contact: "Kontakt" },
+    resumeModal: { title: "Lebenslauf-Vorschau", download: "PDF herunterladen", openTab: "In neuem Tab öffnen", close: "Vorschau schließen" },
+    palette: { open: "Befehlspalette öffnen", label: "Befehlspalette", placeholder: "Zu Abschnitt, Projekt, Design oder Sprache springen…", empty: "Keine passenden Befehle.", previewResume: "Lebenslauf ansehen & herunterladen", copyEmail: "E-Mail-Adresse kopieren", emailCopied: "E-Mail kopiert", groups: { sections: "Abschnitte", projects: "Projekte", actions: "Schnellaktionen", preferences: "Einstellungen" }, hints: { navigate: "navigieren", select: "auswählen", close: "schließen" } },
     nav: { resume: "Lebenslauf", downloadResume: "Lebenslauf herunterladen" },
-    hero: { viewProjects: "Projekte ansehen", resume: "Lebenslauf", sayHello: "Hallo sagen" },
+    hero: {
+      viewProjects: "Projekte ansehen",
+      resume: "Lebenslauf",
+      sayHello: "Hallo sagen",
+    },
     about_spec: {
       base: "Standort",
       focus: "Fokus",
@@ -1016,7 +1245,7 @@ const de: Translations = {
       expVal: "3+ Jahre",
       platformsVal: "Android · iOS",
     },
-    featured: "[ hervorgehoben ]",
+    featured: "Hervorgehoben",
   },
 };
 

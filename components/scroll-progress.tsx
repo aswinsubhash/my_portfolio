@@ -7,9 +7,9 @@ export function ScrollProgress() {
   const reduce = useReducedMotion();
   const { progress } = useWindowScroll();
   const scaleX = useSpring(progress, {
-    stiffness: reduce ? 1000 : 120,
-    damping: reduce ? 100 : 28,
-    mass: 0.4,
+    stiffness: 180,
+    damping: 30,
+    mass: 0.3,
   });
 
   if (reduce) return null;
@@ -17,7 +17,8 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent shadow-[0_0_12px_var(--color-accent-glow)]"
+      data-print-hide
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-accent-strong via-accent to-sky rtl:origin-right"
       style={{ scaleX }}
     />
   );
