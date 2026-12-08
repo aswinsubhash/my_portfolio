@@ -13,6 +13,7 @@ import { useWindowScroll } from "@/lib/use-window-scroll";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SPRING_PILL } from "@/components/ui/reveal";
 import { openCommandPalette } from "@/lib/events";
+import { useScrollLock } from "@/lib/use-overlay-lock";
 
 const LANGS: { code: Lang; label: string; native: string }[] = [
   { code: "en", label: "EN", native: "English" },
@@ -119,6 +120,7 @@ export function Nav() {
   const scrolled = scrollY > 36;
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState<string>("home");
+  useScrollLock(open);
 
   React.useEffect(() => {
     if (pathname !== "/") return;
@@ -138,18 +140,15 @@ export function Nav() {
     return () => observers.forEach((o) => o.disconnect());
   }, [navSections, pathname]);
 
-  // Escape close + body scroll lock while mobile drawer is open
+  // Escape close while mobile drawer is open
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
     };
   }, [open]);
 
@@ -254,7 +253,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
-            className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-2xl border border-border-strong bg-bg-card/95 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.45)] backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-5xl overflow-y-auto rounded-2xl border border-border-strong bg-bg-card/95 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.45)] backdrop-blur-xl lg:hidden"
           >
             <nav className="flex flex-col gap-1 p-3" aria-label="Mobile">
               {navSections.map(({ id, label }, i) => (
@@ -279,26 +278,28 @@ export function Nav() {
                   </Link>
                 </motion.div>
               ))}
-              <div className="mt-2 flex items-center gap-2 border-t border-border px-2 pt-3">
-                {LANGS.map(({ code, label }) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => {
-                      switchTo(code);
-                      setOpen(false);
-                    }}
-                    className={cn(
-                      "rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors",
-                      lang === code
-                        ? "bg-accent-dim text-accent"
-                        : "text-fg-muted hover:text-fg",
-                    )}
-                  >
-                    {label}
-                  </button>
-                ))}
-                <ThemeToggle idPrefix="mobile-theme-pill" className="ms-auto" />
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border px-2 pt-3">
+                <div className="flex flex-wrap items-center gap-1">
+                  {LANGS.map(({ code, label }) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => {
+                        switchTo(code);
+                        setOpen(false);
+                      }}
+                      className={cn(
+                        "rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors",
+                        lang === code
+                          ? "bg-accent-dim text-accent"
+                          : "text-fg-muted hover:text-fg",
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <ThemeToggle idPrefix="mobile-theme-pill" />
               </div>
             </nav>
           </motion.div>

@@ -22,6 +22,7 @@ import { useLang, type Lang } from "@/lib/i18n";
 import { OPEN_PALETTE_EVENT, openProjectCaseStudy, openResumePreview } from "@/lib/events";
 import { projectMedia, type ProjectSlug } from "@/lib/content";
 import { cn } from "@/lib/cn";
+import { useModalOverlay } from "@/lib/use-overlay-lock";
 import { SPRING_TACTILE } from "@/components/ui/reveal";
 
 type Group = "sections" | "projects" | "actions" | "preferences";
@@ -68,7 +69,9 @@ export function CommandPalette() {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [copied, setCopied] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const dialogRef = React.useRef<HTMLElement>(null);
   const previousFocusRef = React.useRef<HTMLElement | null>(null);
+  useModalOverlay(open, dialogRef);
 
   const close = React.useCallback((restoreFocus = true) => {
     if (!restoreFocus) previousFocusRef.current = null;
@@ -114,11 +117,8 @@ export function CommandPalette() {
       return;
     }
     const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
       window.cancelAnimationFrame(frame);
-      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
@@ -200,7 +200,7 @@ export function CommandPalette() {
       group: "preferences" as const,
       label: choice.label,
       subtitle: ui.theme.label,
-      keywords: "system light dark theme",
+      keywords: `theme ${choice.id}`,
       icon: choice.icon,
       selected: (theme ?? "system") === choice.id,
       action: { type: "theme" as const, theme: choice.id },
@@ -279,6 +279,7 @@ export function CommandPalette() {
   }, [open, safeIndex]);
 
   const onDialogKeyDown = (event: React.KeyboardEvent) => {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
     if (event.key === "Escape") {
       event.preventDefault();
       dispatchClose();
@@ -288,7 +289,7 @@ export function CommandPalette() {
     } else if (event.key === "ArrowUp" && filtered.length) {
       event.preventDefault();
       setActiveIndex((index) => (index - 1 + filtered.length) % filtered.length);
-    } else if (event.key === "Enter") {
+    } else if (event.key === "Enter" && event.target === inputRef.current) {
       event.preventDefault();
       const command = filtered[safeIndex];
       if (command) dispatchCommand(command);
@@ -308,16 +309,17 @@ export function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <button
-            type="button"
-            aria-label={ui.palette.hints.close}
+          <div
+            aria-hidden="true"
             onClick={dispatchClose}
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           />
           <motion.section
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={ui.palette.label}
+            tabIndex={-1}
             onKeyDown={onDialogKeyDown}
             initial={reduce ? false : { opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

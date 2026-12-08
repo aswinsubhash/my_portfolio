@@ -7,6 +7,7 @@ import { useContent } from "@/lib/useContent";
 import { OPEN_RESUME_EVENT } from "@/lib/events";
 import { buttonVariants } from "@/components/ui/button";
 import { SPRING_TACTILE } from "@/components/ui/reveal";
+import { isTopModal, useModalOverlay } from "@/lib/use-overlay-lock";
 
 export function ResumeModal() {
   const { personal, ui } = useContent();
@@ -14,6 +15,8 @@ export function ResumeModal() {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLElement | null>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const dialogRef = React.useRef<HTMLElement>(null);
+  useModalOverlay(open, dialogRef);
 
   const close = React.useCallback(() => setOpen(false), []);
 
@@ -33,15 +36,12 @@ export function ResumeModal() {
 
   React.useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+      if (event.key === "Escape" && isTopModal(dialogRef.current)) close();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
       window.requestAnimationFrame(() => triggerRef.current?.focus());
     };
@@ -59,16 +59,17 @@ export function ResumeModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <button
-            type="button"
-            aria-label={ui.resumeModal.close}
+          <div
+            aria-hidden="true"
             onClick={close}
             className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
           <motion.section
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="resume-modal-title"
+            tabIndex={-1}
             initial={reduce ? false : { opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}

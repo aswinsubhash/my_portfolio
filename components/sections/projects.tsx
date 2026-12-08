@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -25,6 +26,7 @@ import { cn } from "@/lib/cn";
 import { useContent } from "@/lib/useContent";
 import { OPEN_PROJECT_EVENT } from "@/lib/events";
 import { projectMedia, type Project, type ProjectSlug } from "@/lib/content";
+import { isTopModal, useModalOverlay } from "@/lib/use-overlay-lock";
 
 type Filter = "all" | "published" | "enterprise";
 
@@ -171,33 +173,42 @@ function ShippingArchitecture() {
 function CaseStudySheet({
   project,
   onClose,
+  triggerRef,
   labels,
 }: {
   project: Project;
   onClose: () => void;
+  triggerRef: React.RefObject<HTMLElement | null>;
   labels: ProjectLabels;
 }) {
   const reduce = useReducedMotion();
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const dialogRef = React.useRef<HTMLDivElement>(null);
   const [copied, setCopied] = React.useState(false);
   const media = projectMedia[project.slug];
+  useModalOverlay(true, dialogRef);
 
   React.useEffect(() => {
     closeRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
   }, []);
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape" && isTopModal(dialogRef.current)) onClose();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  React.useEffect(() => {
+    return () => {
+      window.requestAnimationFrame(() => {
+        const trigger = triggerRef.current;
+        if (trigger?.isConnected && !document.querySelector('[role="dialog"]')) trigger.focus();
+        triggerRef.current = null;
+      });
+    };
+  }, [triggerRef]);
 
   const copyLink = async () => {
     try {
@@ -226,9 +237,11 @@ function CaseStudySheet({
           onClick={onClose}
         />
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
+          tabIndex={-1}
           initial={{ opacity: 0, y: reduce ? 0 : 48, scale: reduce ? 1 : 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: reduce ? 0 : 32, scale: reduce ? 1 : 0.98 }}
@@ -372,6 +385,7 @@ export function Projects() {
   const { projects, ui } = useContent();
   const labels = ui.projects;
   const reduce = useReducedMotion();
+  const mounted = React.useSyncExternalStore(() => () => {}, () => true, () => false);
   const [filter, setFilter] = React.useState<Filter>("all");
   const [selectedSlug, setSelectedSlug] = React.useState<ProjectSlug | null>(null);
   const triggerRef = React.useRef<HTMLElement | null>(null);
@@ -424,7 +438,6 @@ export function Projects() {
   const closeSheet = React.useCallback(() => {
     setSelectedSlug(null);
     syncProjectParam(null);
-    window.setTimeout(() => triggerRef.current?.focus(), 50);
   }, []);
 
   const isPublished = (project: Project) => Boolean(project.links);
@@ -640,16 +653,21 @@ export function Projects() {
         })}
       </div>
 
-      <AnimatePresence>
-        {selected && (
-          <CaseStudySheet
-            key={selected.slug}
-            project={selected}
-            onClose={closeSheet}
-            labels={sheetLabels}
-          />
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {selected && (
+              <CaseStudySheet
+                key={selected.slug}
+                project={selected}
+                onClose={closeSheet}
+                triggerRef={triggerRef}
+                labels={sheetLabels}
+              />
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </Section>
   );
 }
