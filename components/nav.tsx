@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { CaretDown, Check, GlobeSimple, List, X } from "@phosphor-icons/react";
+import { CaretDown, Check, GlobeSimple, List, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { personal } from "@/lib/content";
 import { useLang, type Lang } from "@/lib/i18n";
@@ -12,6 +12,7 @@ import { useContent } from "@/lib/useContent";
 import { useWindowScroll } from "@/lib/use-window-scroll";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SPRING_PILL } from "@/components/ui/reveal";
+import { openCommandPalette } from "@/lib/events";
 
 const LANGS: { code: Lang; label: string; native: string }[] = [
   { code: "en", label: "EN", native: "English" },
@@ -106,9 +107,14 @@ function LangSwitcher() {
 
 export function Nav() {
   const { lang, switchTo } = useLang();
-  const { navSections } = useContent();
+  const { navSections, ui } = useContent();
   const { scrollY } = useWindowScroll();
   const pathname = usePathname();
+  const shortcutLabel = React.useSyncExternalStore(
+    () => () => {},
+    () => (/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent) ? "⌘K" : "Ctrl K"),
+    () => "⌘K",
+  );
 
   const scrolled = scrollY > 36;
   const [open, setOpen] = React.useState(false);
@@ -151,6 +157,7 @@ export function Nav() {
 
   return (
     <header
+      data-print-hide
       className={cn(
         "fixed inset-x-0 top-0 z-50 px-4 transition-[padding] duration-300 sm:px-6",
         scrolled ? "pt-3" : "pt-0",
@@ -165,8 +172,8 @@ export function Nav() {
         )}
       >
         <Link href="/#home" aria-label="Home" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-accent-dim font-display text-[11px] font-bold tracking-tight text-accent shadow-[inset_0_1px_0_var(--color-specular)]">
-            AS
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-accent-dim font-display text-[11px] font-bold tracking-tight text-fg shadow-[inset_0_1px_0_var(--color-specular)]">
+            A<span className="text-accent">.</span>
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-[var(--ls-title)] text-fg sm:block">
             {personal.name}
@@ -197,23 +204,47 @@ export function Nav() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex [&>*]:shrink-0">
+          <button
+            type="button"
+            aria-label={ui.palette.open}
+            onClick={openCommandPalette}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-bg-elev/60 px-2.5 text-xs text-fg-muted transition-colors hover:border-accent/50 hover:text-fg"
+          >
+            <MagnifyingGlass size={13} aria-hidden="true" />
+            <kbd className="font-mono text-[10px] tracking-wider text-fg-subtle">
+              {shortcutLabel}
+            </kbd>
+          </button>
           <LangSwitcher />
-          <ThemeToggle />
+          <ThemeToggle idPrefix="desktop-theme-pill" />
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-accent/50 hover:text-fg lg:hidden"
-        >
-          {open ? (
-            <X size={16} weight="bold" aria-hidden="true" />
-          ) : (
-            <List size={16} weight="bold" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            aria-label={ui.palette.open}
+            onClick={() => {
+              setOpen(false);
+              openCommandPalette();
+            }}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-accent/50 hover:text-fg"
+          >
+            <MagnifyingGlass size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-accent/50 hover:text-fg"
+          >
+            {open ? (
+              <X size={16} weight="bold" aria-hidden="true" />
+            ) : (
+              <List size={16} weight="bold" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -267,7 +298,7 @@ export function Nav() {
                     {label}
                   </button>
                 ))}
-                <ThemeToggle className="ms-auto" />
+                <ThemeToggle idPrefix="mobile-theme-pill" className="ms-auto" />
               </div>
             </nav>
           </motion.div>

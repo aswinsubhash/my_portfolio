@@ -9,8 +9,8 @@ export default function Image() {
     (
       <div
         style={{
-          background: "#07090d",
-          color: "#f0f3f8",
+          background: "#09090b",
+          color: "#f4f4f5",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -27,8 +27,7 @@ export default function Image() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79,140,255,0.22), transparent 70%), linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-            backgroundSize: "auto, 48px 48px, 48px 48px",
+              "radial-gradient(ellipse 60% 38% at 50% -4%, rgba(91, 155, 255, 0.08) 0%, transparent 65%)",
             display: "flex",
           }}
         />
@@ -36,7 +35,7 @@ export default function Image() {
 
         <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 54, height: 54, borderRadius: 999, border: "1px solid rgba(91,155,255,0.55)", background: "rgba(91,155,255,0.10)", color: "#f0f3f8", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 800, letterSpacing: "-1px" }}>
+            <div style={{ width: 54, height: 54, borderRadius: 999, border: "1px solid rgba(91,155,255,0.55)", background: "rgba(91,155,255,0.10)", color: "#f4f4f5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 800, letterSpacing: "-1px" }}>
               A<span style={{ color: "#5b9bff" }}>.</span>
             </div>
             <div style={{ color: "#9aa5b8", fontSize: 18, fontWeight: 500 }}>aswinsubhash.vercel.app</div>
@@ -65,7 +64,7 @@ export default function Image() {
 
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ height: 2, width: 90, borderRadius: 99, background: "linear-gradient(90deg, #2563eb, #5b9bff, transparent)" }} />
-          <div style={{ color: "#697588", fontSize: 14, letterSpacing: "1px" }}>CRAFTED FOR PRODUCTION</div>
+          <div style={{ color: "#697588", fontSize: 14, letterSpacing: "1px" }}>Dubai, UAE · 7 Production Apps</div>
           <div style={{ marginLeft: "auto", color: "#697588", fontSize: 14 }}>Android · iOS</div>
         </div>
       </div>

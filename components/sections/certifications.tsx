@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Certificate, Check, Copy, CaretDown } from "@phosphor-icons/react";
+import { Check, Copy, CaretDown } from "@phosphor-icons/react";
 import { Section } from "@/components/ui/section";
-import { SPRING_PILL, EDITORIAL_EASE } from "@/components/ui/reveal";
-import { Chip } from "@/components/ui/chip";
+import { SPRING_PILL } from "@/components/ui/reveal";
 import { useContent } from "@/lib/useContent";
 import type { Certification, CertificationCategory } from "@/lib/content";
 import { cn } from "@/lib/cn";
@@ -138,46 +137,28 @@ export function Certifications() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {visible.map((cert: Certification, i) => (
+      <div className="divide-y divide-border border-y border-border">
+        {visible.map((cert: Certification) => (
           <motion.div
             key={`${filter}-${cert.title}-${cert.issuer}`}
-            initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+            initial={{ opacity: 0, y: reduce ? 0 : 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduce ? 0.01 : 0.32,
-              delay: reduce ? 0 : Math.min(i * 0.035, 0.24),
-              ease: EDITORIAL_EASE,
-            }}
-            className="surface-card flex flex-col gap-3.5 p-5"
+            transition={{ duration: reduce ? 0.01 : 0.22 }}
+            className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-start sm:gap-6"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent-dim text-accent">
-                  <Certificate size={16} weight="duotone" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-0.5">
-                  <h3 className="font-display text-[15px] font-bold leading-snug tracking-[var(--ls-title)] text-fg">
-                    {cert.title}
-                  </h3>
-                  <p className="text-xs text-fg-muted">
-                    {cert.issuer} ·{" "}
-                    <span className="tabular-nums">
-                      {labels.issued} {cert.issued}
-                    </span>
-                  </p>
-                </div>
-              </div>
+            <div className="flex min-w-0 flex-col gap-1">
+              <h3 className="font-display text-[15px] font-semibold text-fg">
+                {cert.title}
+              </h3>
+              <p className="text-xs text-fg-muted">
+                {cert.issuer} · {labels.issued} {cert.issued}
+              </p>
+              {cert.skills?.length ? (
+                <p className="text-xs text-fg-subtle">{cert.skills.join(" · ")}</p>
+              ) : null}
             </div>
-            {cert.skills && cert.skills.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {cert.skills.map((skill) => (
-                  <Chip key={skill}>{skill}</Chip>
-                ))}
-              </div>
-            )}
             {cert.credentialId && (
-              <div className="mt-auto pt-1">
+              <div className="shrink-0">
                 <CredentialIdPill
                   id={cert.credentialId}
                   copyLabel={labels.copyId}

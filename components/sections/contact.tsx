@@ -183,7 +183,7 @@ export function Contact() {
       description={ct.desc}
     >
       <Reveal variant="fadeUp" delay={0.1} className="w-full max-w-2xl">
-        <div className="surface-card p-6 sm:p-8">
+        <div className="surface-panel p-6 sm:p-8">
           {/* Header with readiness indicator */}
           <div className="relative mb-6 flex items-start justify-between gap-4 border-b border-border pb-5">
             <div className="flex flex-col gap-1.5">
@@ -405,6 +405,7 @@ export function Contact() {
 
                 <button
                   type="submit"
+                  data-print-hide
                   disabled={pending}
                   className="mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-strong px-8 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60 sm:w-auto"
                 >

@@ -9,8 +9,12 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { CardGlowTracker } from "@/components/card-glow-tracker";
-import { personal, skills } from "@/lib/content";
+import { personal, projects, skills } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ResumeModal } from "@/components/resume-modal";
+import { CommandPalette } from "@/components/command-palette";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -40,9 +44,6 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   preload: false,
 });
-
-
-const siteUrl = "https://aswinsubhash.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -91,7 +92,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f6f7fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -125,6 +126,21 @@ export default function RootLayout({
     inLanguage: ["en", "ar", "ja", "de"],
     author: { "@type": "Person", name: personal.name, url: siteUrl },
   };
+  const appsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": projects
+      .filter((project) => project.links)
+      .map((project) => ({
+        "@type": "SoftwareApplication",
+        name: project.title,
+        description: project.summary,
+        applicationCategory: "MobileApplication",
+        operatingSystem: "Android, iOS",
+        url: project.links?.appStore ?? project.links?.playStore,
+        downloadUrl: [project.links?.playStore, project.links?.appStore].filter(Boolean),
+        author: { "@type": "Person", name: personal.name, url: siteUrl },
+      })),
+  };
 
   return (
     <html
@@ -134,6 +150,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="relative min-h-screen bg-bg text-fg">
+        <Script id="lang-init" strategy="beforeInteractive">
+          {`try{var l=localStorage.getItem("lang");if(l==="en"||l==="ar"||l==="ja"||l==="de"){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}}catch(e){}`}
+        </Script>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
@@ -152,9 +171,17 @@ export default function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
         />
+        <Script
+          id="apps-json-ld"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(appsJsonLd).replace(/</g, "\\u003c") }}
+        />
         <LangProvider>
         <ThemeProvider>
         <MotionProvider>
+          <ResumeModal />
+          <CommandPalette />
           <ScrollProgress />
           <CardGlowTracker />
           <Nav />
@@ -166,6 +193,7 @@ export default function RootLayout({
         </ThemeProvider>
         </LangProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

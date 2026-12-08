@@ -37,7 +37,7 @@ export function createRevealVariants(
     resolved = "fadeUp";
   }
 
-  const duration = reduce ? 0.01 : 0.6;
+  const duration = reduce ? 0.01 : 0.32;
   const baseShow = {
     opacity: 1,
     transition: { duration, ease: EASE },
@@ -46,23 +46,23 @@ export function createRevealVariants(
   switch (resolved) {
     case "fadeStart":
       return {
-        hidden: { opacity: 0, x: reduce ? 0 : -28 },
+        hidden: { opacity: 0, x: reduce ? 0 : -12 },
         show: { ...baseShow, x: 0 },
       };
     case "fadeEnd":
       return {
-        hidden: { opacity: 0, x: reduce ? 0 : 28 },
+        hidden: { opacity: 0, x: reduce ? 0 : 12 },
         show: { ...baseShow, x: 0 },
       };
     case "scaleIn":
       return {
-        hidden: { opacity: 0, scale: reduce ? 1 : 0.92 },
+        hidden: { opacity: 0, scale: reduce ? 1 : 0.97 },
         show: { ...baseShow, scale: 1 },
       };
     case "fadeUp":
     default:
       return {
-        hidden: { opacity: 0, y: reduce ? 0 : 24 },
+        hidden: { opacity: 0, y: reduce ? 0 : 10 },
         show: { ...baseShow, y: 0 },
       };
   }

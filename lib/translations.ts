@@ -73,6 +73,16 @@ export type UI = {
     minCharsHint: string;
     verified: string;
   };
+  resumeModal: { title: string; download: string; openTab: string; close: string };
+  palette: {
+    open: string; label: string; placeholder: string; empty: string;
+    previewResume: string; copyEmail: string; emailCopied: string;
+    groups: { sections: string; projects: string; actions: string; preferences: string };
+    hints: { navigate: string; select: string; close: string };
+  };
+  theme: { label: string; system: string; light: string; dark: string };
+  footer: { privacy: string; terms: string; backToTop: string };
+  notFound: { title: string; desc: string; home: string; contact: string };
   nav: { resume: string; downloadResume: string };
   hero: {
     viewProjects: string;
@@ -103,9 +113,9 @@ const ar: Translations = {
     ...enPersonal,
     location: "دبي، الإمارات",
     title: "مطوّر تطبيقات الجوال",
-    subtitle: "خبير Flutter · متخصص متعدد المنصات",
+    subtitle: "Flutter و Dart · Android و iOS",
     tagline:
-      "تطبيقات جوال عالية الأداء. معمارية نظيفة، أنظمة قابلة للتوسع، تسليم احترافي لـ Android و iOS.",
+      "أطوّر تطبيقات Flutter إنتاجية لنظامي iOS وAndroid — من ترحيل تطبيق أصلي خلال 30 يوماً عبر 3 دول إلى إطلاقات تجاوزت 10 آلاف تحميل في اليابان والإمارات.",
     bio: "أكثر من 3 سنوات في بناء تطبيقات جوال عالية الأداء باستخدام Flutter وDart. خبرة قوية في المعمارية النظيفة وإدارة الحالة وأتمتة CI/CD وتكامل الـ APIs الآمنة وتحسين الأداء. سجل حافل بتطبيقات خالية من الأعطال وجاهزة للإنتاج مع أوقات تحميل سريعة ونشر فعّال. خبرة في العمل ضمن فرق متعددة، وبناء أنظمة في الوقت الفعلي، وإطلاق تطبيقات على Google Play وApp Store.",
   },
 
@@ -420,6 +430,11 @@ const ar: Translations = {
       minCharsHint: "الحد الأدنى 10",
       verified: "تم التحقق",
     },
+    theme: { label: "المظهر", system: "مظهر النظام", light: "المظهر الفاتح", dark: "المظهر الداكن" },
+    footer: { privacy: "الخصوصية", terms: "الشروط", backToTop: "العودة للأعلى" },
+    notFound: { title: "الصفحة غير موجودة.", desc: "هذا المسار غير موجود على الموقع. عد للرئيسية أو افتح نموذج التواصل.", home: "الرئيسية", contact: "تواصل" },
+    resumeModal: { title: "معاينة السيرة الذاتية", download: "تحميل PDF", openTab: "فتح في تبويب جديد", close: "إغلاق المعاينة" },
+    palette: { open: "فتح لوحة الأوامر", label: "لوحة الأوامر", placeholder: "انتقل إلى قسم أو مشروع أو مظهر أو لغة…", empty: "لا توجد نتائج مطابقة.", previewResume: "معاينة وتحميل السيرة الذاتية", copyEmail: "نسخ البريد الإلكتروني", emailCopied: "تم نسخ البريد", groups: { sections: "الأقسام", projects: "المشاريع", actions: "إجراءات سريعة", preferences: "التفضيلات" }, hints: { navigate: "تنقّل", select: "اختيار", close: "إغلاق" } },
     nav: { resume: "السيرة الذاتية", downloadResume: "تحميل السيرة الذاتية" },
     hero: {
       viewProjects: "عرض المشاريع",
@@ -502,6 +517,11 @@ const enUI: UI = {
     minCharsHint: "min 10",
     verified: "Verified",
   },
+  theme: { label: "Theme", system: "System theme", light: "Light theme", dark: "Dark theme" },
+  footer: { privacy: "Privacy", terms: "Terms", backToTop: "Back to top" },
+  notFound: { title: "Route not found.", desc: "This path does not exist on this site. Head home or open the contact form.", home: "Home", contact: "Contact" },
+  resumeModal: { title: "Resume Preview", download: "Download PDF", openTab: "Open in new tab", close: "Close preview" },
+  palette: { open: "Open command palette", label: "Command palette", placeholder: "Jump to section, project, theme, or language…", empty: "No matching commands.", previewResume: "Preview & Download Resume", copyEmail: "Copy email address", emailCopied: "Email copied", groups: { sections: "Sections", projects: "Projects", actions: "Quick Actions", preferences: "Preferences" }, hints: { navigate: "navigate", select: "select", close: "close" } },
   nav: { resume: "Resume", downloadResume: "Download Resume" },
   hero: {
     viewProjects: "View Projects",
@@ -538,9 +558,9 @@ const ja: Translations = {
     ...enPersonal,
     location: "ドバイ、UAE",
     title: "モバイルアプリ開発者",
-    subtitle: "Flutterエキスパート · クロスプラットフォームスペシャリスト",
+    subtitle: "Flutter · Dart · Android & iOS",
     tagline:
-      "高性能モバイルアプリ。クリーンアーキテクチャ、スケーラブルなシステム、AndroidとiOSへのプロフェッショナルな納品。",
+      "iOS・Android向けの本番Flutterアプリを開発。3カ国向けネイティブアプリの30日間移行から、日本・UAEで1万DL超のコンシューマーアプリまで手がけています。",
     bio: "3年以上、FlutterとDartで高性能モバイルアプリを開発してきました。クリーンアーキテクチャ、状態管理、CI/CDオートメーション、セキュアなAPI統合、パフォーマンス最適化に豊富な経験を持ちます。クラッシュフリーでプロダクション対応のアプリ、高速な読み込み、効率的なデプロイを実現してきた確かな実績があります。チームでの協力、リアルタイムシステムの構築、Google PlayおよびApp Storeへのアプリリリース経験があります。",
   },
 
@@ -855,6 +875,11 @@ const ja: Translations = {
       minCharsHint: "最低10文字",
       verified: "確認済み",
     },
+    theme: { label: "テーマ", system: "システム設定", light: "ライト", dark: "ダーク" },
+    footer: { privacy: "プライバシー", terms: "利用規約", backToTop: "トップへ戻る" },
+    notFound: { title: "ページが見つかりません。", desc: "このパスは存在しません。ホームに戻るかお問い合わせフォームをご利用ください。", home: "ホーム", contact: "お問い合わせ" },
+    resumeModal: { title: "履歴書プレビュー", download: "PDFをダウンロード", openTab: "新しいタブで開く", close: "プレビューを閉じる" },
+    palette: { open: "コマンドパレットを開く", label: "コマンドパレット", placeholder: "セクション・プロジェクト・テーマ・言語を検索…", empty: "一致するコマンドがありません。", previewResume: "履歴書をプレビュー・ダウンロード", copyEmail: "メールアドレスをコピー", emailCopied: "コピーしました", groups: { sections: "セクション", projects: "プロジェクト", actions: "クイックアクション", preferences: "設定" }, hints: { navigate: "移動", select: "実行", close: "閉じる" } },
     nav: { resume: "履歴書", downloadResume: "履歴書をダウンロード" },
     hero: {
       viewProjects: "プロジェクトを見る",
@@ -881,9 +906,9 @@ const de: Translations = {
     ...enPersonal,
     location: "Dubai, VAE",
     title: "Mobile-App-Entwickler",
-    subtitle: "Flutter-Experte · Cross-Platform-Spezialist",
+    subtitle: "Flutter & Dart · Android & iOS",
     tagline:
-      "Hochleistungs-Mobile-Apps. Saubere Architektur, skalierbare Systeme, professionelle Lieferung für Android & iOS.",
+      "Produktiv-Apps mit Flutter für iOS & Android — von einer 30-tägigen Native-Migration für 3 Länder bis zu Consumer-Launches mit über 10.000 Downloads in Japan und den VAE.",
     bio: "Über 3 Jahre Erfahrung in der Entwicklung hochleistungsfähiger, skalierbarer Mobile-Apps mit Flutter und Dart. Fundierte Kenntnisse in Clean Architecture, State Management, CI/CD-Automatisierung, sicheren API-Integrationen und Performance-Optimierung. Nachgewiesene Erfolge bei absturzfreien, produktionsreifen Apps mit schnellen Ladezeiten und effizienten Deployments. Erfahrung in der Teamarbeit, beim Aufbau von Echtzeitsystemen und beim Launch auf Google Play und App Store.",
   },
 
@@ -1198,6 +1223,11 @@ const de: Translations = {
       sent: "Nachricht gesendet.",
       sentDesc: "Danke für deine Nachricht. Ich werde mich in Kürze melden.",
     },
+    theme: { label: "Design", system: "System", light: "Hell", dark: "Dunkel" },
+    footer: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", backToTop: "Nach oben" },
+    notFound: { title: "Seite nicht gefunden.", desc: "Dieser Pfad existiert hier nicht. Kehre zur Startseite zurück oder öffne das Kontaktformular.", home: "Startseite", contact: "Kontakt" },
+    resumeModal: { title: "Lebenslauf-Vorschau", download: "PDF herunterladen", openTab: "In neuem Tab öffnen", close: "Vorschau schließen" },
+    palette: { open: "Befehlspalette öffnen", label: "Befehlspalette", placeholder: "Zu Abschnitt, Projekt, Design oder Sprache springen…", empty: "Keine passenden Befehle.", previewResume: "Lebenslauf ansehen & herunterladen", copyEmail: "E-Mail-Adresse kopieren", emailCopied: "E-Mail kopiert", groups: { sections: "Abschnitte", projects: "Projekte", actions: "Schnellaktionen", preferences: "Einstellungen" }, hints: { navigate: "navigieren", select: "auswählen", close: "schließen" } },
     nav: { resume: "Lebenslauf", downloadResume: "Lebenslauf herunterladen" },
     hero: {
       viewProjects: "Projekte ansehen",

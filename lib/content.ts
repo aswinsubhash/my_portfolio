@@ -55,7 +55,7 @@ export const personal = {
   name: "Aswin Subhash",
   location: "Dubai, UAE",
   title: "Mobile Application Developer",
-  subtitle: "Flutter Expert · Cross-Platform Specialist",
+  subtitle: "Flutter & Dart · Android & iOS",
   tagline:
     "High-performance mobile applications. Clean architecture, scalable systems, production-grade delivery for Android & iOS.",
   bio: "3+ years building high-performance, scalable mobile applications with Flutter and Dart. Strong in clean architecture, state management, CI/CD automation, secure API integrations, and performance optimization. Track record of crash-free, production-grade apps with fast load times and efficient deployments. Experienced collaborating across teams, building real-time systems, and shipping to both Google Play and App Store.",

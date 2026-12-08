@@ -17,6 +17,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
+      data-print-hide
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-accent-strong via-accent to-sky rtl:origin-right"
       style={{ scaleX }}
     />

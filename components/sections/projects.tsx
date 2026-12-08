@@ -23,6 +23,7 @@ import { Chip } from "@/components/ui/chip";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { useContent } from "@/lib/useContent";
+import { OPEN_PROJECT_EVENT } from "@/lib/events";
 import { projectMedia, type Project, type ProjectSlug } from "@/lib/content";
 
 type Filter = "all" | "published" | "enterprise";
@@ -84,112 +85,84 @@ function StoreLinks({
   );
 }
 
-function ArchitecturePreview({ project }: { project: Project }) {
+function ShippingArchitecture() {
   const reduce = useReducedMotion();
-  const pillars = project.description.slice(0, 3);
-  const [tab, setTab] = React.useState(0);
-  const active = Math.min(tab, pillars.length - 1);
+  const [flavor, setFlavor] = React.useState<"uae" | "iraq">("uae");
+  const flavors = {
+    uae: {
+      name: "UAE",
+      build: "flavor: m1_uae",
+      regions: "Regions: UAE, Oman",
+      modules: "Modules: Tracking, Finance, Sell Your Car (VIN)",
+    },
+    iraq: {
+      name: "Iraq",
+      build: "flavor: m1_iraq",
+      regions: "Regions: Iraq",
+      modules: "Modules: Regional Shipping, Pricing, ARB RTL",
+    },
+  } as const;
+  const active = flavors[flavor];
+  const layers = [
+    ["01", "Presentation", "BLoC · go_router · 6 ARB Locales"],
+    ["02", "Domain", "Use Cases · Pricing & VIN Entities"],
+    ["03", "Data", "Dio · GetIt · Token Auth · Dual Env"],
+  ];
 
   return (
-    <div className="relative mx-auto w-full max-w-[280px] select-none">
-      <div className="rounded-[28px] border border-border-strong/70 bg-gradient-to-b from-bg-elev to-bg-card p-2.5 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.5),inset_0_1px_0_var(--color-specular)]">
-        <div className="relative overflow-hidden rounded-[20px] border border-border bg-bg">
-          <div
-            className="flex items-center justify-between px-4 pb-2 pt-2.5"
-            dir="ltr"
-          >
-            <span className="font-mono text-[9px] font-medium tabular-nums text-fg-muted">
-              9:41
-            </span>
-            <span className="h-3.5 w-16 rounded-full bg-bg-soft" aria-hidden="true" />
-            <span className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" />
-              <span className="font-mono text-[9px] text-fg-subtle">5G</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-4 pb-2" dir="ltr">
-            {["UAE", "Iraq"].map((flavor, index) => (
-              <span
-                key={flavor}
-                className={cn(
-                  "rounded-full border px-2 py-0.5 font-mono text-[9px]",
-                  index === 0
-                    ? "border-accent/40 bg-accent-dim text-accent"
-                    : "border-border text-fg-subtle",
-                )}
-              >
-                {flavor}
-              </span>
-            ))}
-            <span className="ms-auto rounded-full border border-border px-2 py-0.5 font-mono text-[9px] text-fg-subtle">
-              RTL · 6 Langs
-            </span>
-          </div>
-
-          <div className="relative min-h-[190px] px-4 pb-3">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, x: reduce ? 0 : 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: reduce ? 0 : -24 }}
-                transition={{
-                  duration: reduce ? 0.01 : 0.3,
-                  ease: EDITORIAL_EASE,
-                }}
-                className="rounded-xl border border-border bg-bg-elev/80 p-3.5"
-              >
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-dim font-mono text-[10px] font-bold text-accent">
-                    {String(active + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className="h-1.5 w-14 rounded-full bg-bg-soft"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="text-[11px] leading-relaxed text-fg-muted">
-                  {pillars[active]}
-                </p>
-                <div className="mt-3 flex flex-col gap-1.5" aria-hidden="true">
-                  <span className="h-1.5 w-full rounded-full bg-bg-soft" />
-                  <span className="h-1.5 w-4/5 rounded-full bg-bg-soft" />
-                  <span className="h-1.5 w-3/5 rounded-full bg-accent/30" />
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="flex items-center gap-1 border-t border-border px-3 py-2.5">
-            {pillars.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Pillar ${index + 1}`}
-                aria-pressed={active === index}
-                onClick={() => setTab(index)}
-                className={cn(
-                  "relative flex-1 rounded-full py-1.5 font-mono text-[10px] font-medium transition-colors",
-                  active === index
-                    ? "text-accent"
-                    : "text-fg-subtle hover:text-fg-muted",
-                )}
-              >
-                {active === index && (
-                  <motion.span
-                    layoutId="arch-preview-pill"
-                    className="absolute inset-0 rounded-full border border-accent/30 bg-accent-dim"
-                    transition={SPRING_PILL}
-                  />
-                )}
-                <span className="relative">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </button>
-            ))}
-          </div>
+    <div dir="ltr" className="flex w-full flex-col gap-5 rounded-xl border border-border bg-bg-elev/50 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
+          ARCHITECTURE
+        </span>
+        <div className="relative flex rounded-full border border-border bg-bg-card p-0.5">
+          {(["uae", "iraq"] as const).map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={flavor === id}
+              onClick={() => setFlavor(id)}
+              className={cn("relative rounded-full px-3 py-1 font-mono text-[10px]", flavor === id ? "text-accent" : "text-fg-subtle hover:text-fg")}
+            >
+              {flavor === id && <motion.span layoutId="m1-flavor-pill" className="absolute inset-0 rounded-full border border-accent/30 bg-accent-dim" transition={SPRING_PILL} />}
+              <span className="relative">{flavors[id].name}</span>
+            </button>
+          ))}
         </div>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={flavor}
+          initial={{ opacity: 0, y: reduce ? 0 : 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduce ? 0 : -4 }}
+          transition={{ duration: reduce ? 0.01 : 0.2 }}
+          className="flex flex-col gap-1 font-mono text-xs leading-relaxed text-fg-muted"
+        >
+          <span>{active.build}</span>
+          <span>{active.regions}</span>
+          <span>{active.modules}</span>
+        </motion.div>
+      </AnimatePresence>
+      <div className="divide-y divide-border border-y border-border">
+        {layers.map(([number, title, details]) => (
+          <div key={number} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-baseline sm:gap-4">
+            <span className="font-mono text-[10px] text-fg-subtle">{number} <span className="text-fg">{title}</span></span>
+            <span className="text-xs text-fg-muted">{details}</span>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          ["30d", "Native → Flutter"],
+          ["6", "RTL/LTR Locales"],
+          ["2", "Build Flavors"],
+        ].map(([value, label]) => (
+          <div key={label} className="flex flex-col gap-1">
+            <span className="font-mono text-lg tabular-nums text-fg">{value}</span>
+            <span className="text-[10px] leading-snug text-fg-subtle">{label}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -425,6 +398,23 @@ export function Projects() {
     return () => window.cancelAnimationFrame(frame);
   }, [projects]);
 
+  React.useEffect(() => {
+    const onOpenProject = (event: Event) => {
+      const { slug } = (event as CustomEvent<{ slug: ProjectSlug }>).detail;
+      const match = projects.find((project) => project.slug === slug);
+      if (!match) return;
+      triggerRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setSelectedSlug(match.slug);
+      syncProjectParam(match.slug);
+      document
+        .getElementById("projects")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+  }, [projects]);
+
   const openSheet = (project: Project, trigger: HTMLElement | null) => {
     triggerRef.current = trigger;
     setSelectedSlug(project.slug);
@@ -556,7 +546,7 @@ export function Projects() {
             </div>
           </div>
           <div className="flex items-center border-t border-border p-6 sm:p-8 lg:border-t-0 lg:border-s">
-<ArchitecturePreview project={flagship} />
+<ShippingArchitecture />
           </div>
         </Reveal>
       )}

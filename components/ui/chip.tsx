@@ -9,7 +9,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-border bg-bg-elev/70 px-3 py-1 font-mono text-[11px] text-fg-muted transition-colors duration-150 hover:border-accent/40 hover:bg-accent-dim hover:text-fg",
+        "inline-flex items-center rounded-md border border-border bg-bg-elev/60 px-2 py-0.5 font-mono text-[11px] text-fg-muted",
         className,
       )}
       {...rest}
